@@ -45,6 +45,9 @@
     width: 100%; aspect-ratio: 1/1; object-fit: cover;
     border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.28);
   }
+  .hero-preview { width: min(78vw, 300px, 34.8vh); margin: 4px auto 22px; }
+  .hero-preview .label { font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #fff; }
+  .hero-preview .step-media { max-width: none; margin: 0; max-height: 62vh; border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.3); }
   .hero-pair figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.95); }
 
   /* ========== 步驟總標 ========== */
@@ -146,6 +149,10 @@
   <span class="tag">FENNY STUDIO 🫐 手作教學</span>
   <h1>毛根藍莓寶寶<br>DIY 教學</h1>
   <p>七個步驟跟著影片做，做一隻屬於你的藍莓寶寶 🤍</p>
+  <div class="hero-preview" id="preview">
+    <div class="label">▶ 先看七步速覽，再往下一步一步做</div>
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/preview-poster.jpg"><source src="steps/preview.mp4" type="video/mp4"></video></div>
+  </div>
   <div class="hero-pair">
     <figure><img src="images/blueberry-dark.jpg" alt="深藍色的毛根藍莓寶寶完成品"><figcaption>深藍莓</figcaption></figure>
     <figure><img src="images/blueberry-light.jpg" alt="淺藍色的毛根藍莓寶寶完成品"><figcaption>淺藍莓</figcaption></figure>

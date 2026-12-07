@@ -6,6 +6,7 @@
 `images/qr-page.svg`、`qr-page.png` 是這個網址的 QRcode，給現場投影或印出來；repo 名稱若改要重產。
 
 ## 內容從哪來
+- 最上面的「七步速覽」：Sally 12/07 自己從 CapCut 匯出的 `20261207藍莓寶寶現場教學/藍莓寶寶_七步速覽.mp4`（她加了開頭、結尾展示），只壓成 720p 放 `steps/preview.mp4`，封面是開頭 2.5 秒那格。
 - 7 步影片：Sally 12/07 手改的 CapCut 草稿「藍莓寶寶_詳細教學_claude_v4」原樣抽 EDL、渲 1080，依她的 7 張步驟卡切開（`_work/cut.py`）。
   EDL 與整支 1080 檔在 X9：`20261207藍莓寶寶現場教學/fenny_blueberry_workshop_deck_20261207_claude/`。
 - 每步的文字：都是她草稿裡的字卡，只把幾張接成一句，沒有加新的說法。

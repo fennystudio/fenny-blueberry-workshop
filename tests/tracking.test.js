@@ -81,13 +81,15 @@ test('visible impressions deduplicate; right clicks are ignored, middle clicks c
   assert.equal(state.events().filter(n => n === 'blueberry_workshop_click_b01').length, 1);
 });
 
-test('7 steps, each with its own clip and poster on disk', () => {
+test('quick preview first, then 7 steps, each with its own clip and poster on disk', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const steps = html.match(/<section class="step" id="step-\d+">/g) || [];
   assert.equal(steps.length, 7);
   const srcs = [...html.matchAll(/<source src="(steps\/[^"]+\.mp4)"/g)].map(m => m[1]);
   const posters = [...html.matchAll(/poster="(steps\/[^"]+\.jpg)"/g)].map(m => m[1]);
-  assert.equal(new Set(srcs).size, 7);
+  assert.equal(new Set(srcs).size, 8);
+  assert.equal(srcs[0], 'steps/preview.mp4');  // Sally 12/07：速覽片放最前面
+  assert.ok(html.indexOf('steps/preview.mp4') < html.indexOf('id="step-prep"'));
   for (const f of [...srcs, ...posters]) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
