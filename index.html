@@ -39,20 +39,22 @@
   }
   .hero h1 { font-size: clamp(27px, 7vw, 46px); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
   .hero p { font-size: clamp(15px, 4vw, 19px); color: rgba(255,255,255,.95); max-width: 520px; margin: 0 auto 18px; }
-  /* 速覽片與商品圖同一排：左邊深／淺藍莓上下疊，右邊影片（Sally 12/07） */
+  /* 速覽片與商品圖同一排：左邊深／淺藍莓上下疊，右邊影片，上下切齊（Sally 12/07）
+     左欄高 = 2L + 2×26(圖說) + 12(間距)；右欄高 = (C − L − 12) × 16/9
+     兩邊相等 → L = (16C − 768) / 34 = 47.0588% − 22.588px（C = 這一排的寬） */
   .hero-label { font-size: 15px; font-weight: 800; margin: 2px 0 12px; color: #fff; }
   .hero-row {
-    display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 12px;
-    max-width: 540px; margin: 0 auto; align-items: center;
+    display: grid; grid-template-columns: calc(47.0588% - 22.588px) minmax(0, 1fr); gap: 12px;
+    max-width: 500px; margin: 0 auto; align-items: start;
   }
   .hero-pair { display: flex; flex-direction: column; gap: 12px; }
   .hero-pair img {
     width: 100%; aspect-ratio: 1/1; object-fit: cover;
     border-radius: 16px; box-shadow: 0 14px 34px rgba(0,0,0,0.28);
   }
-  .hero-preview { width: min(100%, 34.8vh); justify-self: center; }
-  .hero-preview .step-media { max-width: none; margin: 0; max-height: 62vh; height: auto; border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.3); }
-  .hero-pair figcaption { margin-top: 6px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.95); }
+  .hero-pair figcaption { margin-top: 6px; height: 20px; line-height: 20px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.95); }
+  .hero-preview { width: 100%; }
+  .hero-preview .step-media { max-width: none; margin: 0; max-height: none; height: auto; aspect-ratio: 9/16; border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.3); }
 
   /* ========== 步驟總標 ========== */
   .steps-head { text-align: center; padding: 34px 16px 6px; }
