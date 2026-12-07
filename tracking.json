@@ -1,0 +1,27 @@
+{
+  "version": "20261207",
+  "measurement_id": "G-FEYLE5FWZZ",
+  "event_prefix": "blueberry_workshop_",
+  "page_url": "https://fennystudio.github.io/fenny-blueberry-workshop/",
+  "format_from": "https://fennystudio.github.io/fenny-wreath-tutorial-event/",
+  "buttons": [
+    {
+      "id": "b01",
+      "label": "📷 Instagram @fenny.studio",
+      "position": "footer",
+      "url": "https://www.instagram.com/fenny.studio/"
+    },
+    {
+      "id": "b02",
+      "label": "💬 LINE 加好友",
+      "position": "footer",
+      "url": "https://lin.ee/117MDRD"
+    },
+    {
+      "id": "b03",
+      "label": "🛒 線上商店",
+      "position": "footer",
+      "url": "https://flowers.fenny-studio.com/"
+    }
+  ]
+}

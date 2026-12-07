@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>毛根藍莓寶寶 DIY 教學｜芬妮手作</title>
+<style>
+  :root {
+    --blue: #3569B4;
+    --blue-deep: #1F4A86;
+    --blue-soft: #DCE7F5;
+    --blue-light: #EEF3FB;
+    --brown: #A97B50;
+    --cream: #F6F8FB;
+    --ink: #26303B;
+    --ink-soft: #4F5B68;
+    --ink-muted: #7D8794;
+    --card: #FFFFFF;
+    --line: #DDE4EE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--cream); color: var(--ink);
+    -webkit-font-smoothing: antialiased; line-height: 1.6;
+  }
+  img, video { display: block; max-width: 100%; }
+
+  /* ========== 主視覺 ========== */
+  .hero {
+    background: linear-gradient(150deg, #3E78C6 0%, #1F4A86 100%); color: #fff;
+    text-align: center; padding: 34px 16px 40px;
+  }
+  .hero .tag {
+    display: inline-block; background: rgba(255,255,255,0.18); color:#fff;
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; letter-spacing: 2px; font-weight: 600; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(27px, 7vw, 46px); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .hero p { font-size: clamp(15px, 4vw, 19px); color: rgba(255,255,255,.95); max-width: 520px; margin: 0 auto 18px; }
+  .hero-pair { display: flex; gap: 12px; justify-content: center; margin: 6px auto 0; }
+  .hero-pair figure { width: min(42vw, 230px); }
+  .hero-pair img {
+    width: 100%; aspect-ratio: 1/1; object-fit: cover;
+    border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+  }
+  .hero-pair figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.95); }
+
+  /* ========== 步驟總標 ========== */
+  .steps-head { text-align: center; padding: 34px 16px 6px; }
+  .steps-head .tag { display:inline-block; background: var(--blue-soft); color: var(--blue-deep); padding: 5px 14px; border-radius: 20px; font-size: 12px; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px; }
+  .steps-head h2 { font-size: clamp(22px, 6vw, 34px); font-weight: 800; }
+  .steps-head p { color: var(--ink-soft); margin-top: 8px; font-size: clamp(14px,3.6vw,17px); }
+
+  /* ========== 單一步驟 ========== */
+  .step { padding: 22px 16px; }
+  .step-inner {
+    max-width: 920px; margin: 0 auto;
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    overflow: hidden; box-shadow: 0 8px 26px rgba(31,74,134,0.08);
+  }
+  .step-media { width: 100%; max-width: 264px; margin: 18px auto 0; background: #000; aspect-ratio: 9/16; max-height: 56vh; border-radius: 16px; overflow: hidden; }
+  .step-media video { width: 100%; height: 100%; object-fit: cover; background:#000; }
+  .step-body { padding: 20px 20px 24px; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .step-badge {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size: 21px; font-weight: 800; flex: 0 0 auto;
+  }
+  .step-head h3 { font-size: clamp(20px, 5.4vw, 28px); font-weight: 800; }
+  .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: sub; }
+  .step-list li {
+    counter-increment: sub; display: flex; gap: 12px; align-items: flex-start;
+    background: var(--blue-light); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 15px; font-size: clamp(15px, 4vw, 18px); line-height: 1.65;
+  }
+  .step-list li::before {
+    content: counter(sub); flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--blue); color: #fff; display:flex; align-items:center; justify-content:center;
+    font-size: 13px; font-weight: 700; margin-top: 1px;
+  }
+  .step-list.single li::before { content: "✓"; }
+  .step-tip {
+    margin-top: 14px; padding: 12px 15px; border-radius: 12px;
+    background: var(--blue-soft); color: var(--blue-deep); font-weight: 600;
+    font-size: clamp(14px,3.6vw,16px); line-height: 1.6;
+  }
+
+  /* 桌機：影片與文字並排 */
+  @media (min-width: 760px) {
+    .step-inner { display: grid; grid-template-columns: minmax(0,320px) 1fr; align-items: stretch; }
+    .step-media { max-width: none; margin: 0; border-radius: 0; aspect-ratio: 9/16; max-height: none; height: 100%; }
+    .step-body { padding: 26px 28px; align-self: center; }
+  }
+
+  /* ========== 結尾 ========== */
+  footer { background: var(--blue-soft); margin-top: 28px; padding: 30px 16px 40px; text-align: center; }
+  footer .msg { font-size: clamp(15px,4vw,19px); max-width: 560px; margin: 0 auto 6px; }
+  footer .msg strong { color: var(--blue-deep); }
+  footer .intro { color: var(--ink-soft); font-size: clamp(13px,3.4vw,16px); max-width: 540px; margin: 10px auto 16px; }
+  .contact-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; width: 150px;
+    text-decoration: none; color: inherit;
+  }
+  .contact-card .ce { font-size: 26px; }
+  .contact-card .cn { font-weight: 700; }
+  .contact-card .cs { font-size: 12px; color: var(--ink-muted); }
+  .foot-mark { margin-top: 22px; font-size: 12px; color: var(--ink-muted); letter-spacing: 1px; }
+
+  /* ========== 準備材料 ========== */
+  .step-badge.prep { background: var(--brown); font-size: 15px; }
+  .prep .step-inner { max-width: 600px; }
+  .prep .step-body { padding: 16px 16px 18px; }
+  @media (min-width: 760px) { .prep .step-inner { display: block; } .prep .step-body { padding: 20px 24px; } }
+  .prep .step-head { margin-bottom: 10px; }
+  .mat-list {
+    list-style: none; display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--blue-light);
+  }
+  .mat-list li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 7px 12px; font-size: clamp(13px, 3.6vw, 15px); line-height: 1.4;
+    border-bottom: 1px solid var(--line);
+  }
+  .mat-list li:nth-child(odd):not(.wide) { border-right: 1px solid var(--line); }
+  .mat-list li.wide { grid-column: 1 / -1; flex-wrap: wrap; }
+  .mat-list li.wide span { text-align: left; }
+  .mat-list li:last-child { border-bottom: 0; }
+  .mat-list li b { color: var(--blue-deep); white-space: nowrap; }
+  .mat-list li span { color: var(--ink-soft); text-align: right; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .jump button {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 20px; padding: 6px 13px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+</style>
+<script defer src="analytics.js?v=20261207"></script>
+</head>
+<body>
+
+<!-- 主視覺 -->
+<section class="hero">
+  <span class="tag">FENNY STUDIO 🫐 手作教學</span>
+  <h1>毛根藍莓寶寶<br>DIY 教學</h1>
+  <p>七個步驟跟著影片做，做一隻屬於你的藍莓寶寶 🤍</p>
+  <div class="hero-pair">
+    <figure><img src="images/blueberry-dark.jpg" alt="深藍色的毛根藍莓寶寶完成品"><figcaption>深藍莓</figcaption></figure>
+    <figure><img src="images/blueberry-light.jpg" alt="淺藍色的毛根藍莓寶寶完成品"><figcaption>淺藍莓</figcaption></figure>
+  </div>
+</section>
+
+<section class="steps-head">
+  <span class="tag">動手做</span>
+  <h2>🫐 藍莓寶寶｜製作步驟</h2>
+  <p>往下滑，一步一步跟著做。影片點一下就會播放。</p>
+  <div class="jump" aria-label="跳到步驟">
+    <button type="button" data-jump="prep">材料</button><button type="button" data-jump="1">1 掛鉤</button><button type="button" data-jump="2">2 球身</button><button type="button" data-jump="3">3 接縫</button><button type="button" data-jump="4">4 補洞</button><button type="button" data-jump="5">5 腳丫</button><button type="button" data-jump="6">6 小花</button><button type="button" data-jump="7">7 組裝</button>
+  </div>
+</section>
+
+<!-- 準備材料（每份；數量照 Sally 的藍莓寶寶備貨表） -->
+<section class="step prep" id="step-prep">
+  <div class="step-inner">
+  <div class="step-body">
+    <div class="step-head"><div class="step-badge prep">備</div><h3>🧺 準備材料</h3></div>
+    <ul class="mat-list">
+      <li class="wide"><b>身體毛根</b><span>10 根（深藍莓：群青／淺藍莓：冰藍）</span></li>
+      <li class="wide"><b>小花毛根</b><span>2 根（深藍莓：藏青／淺藍莓：水藍）</span></li>
+      <li><b>淺咖毛根</b><span>5 根</span></li>
+      <li><b>7 公分保麗龍球</b><span>1 個</span></li>
+      <li><b>花藝鐵絲</b><span>2 支</span></li>
+      <li><b>眼睛</b><span>2 顆</span></li>
+      <li><b>黑色鐵絲（嘴巴）</b><span>1 段</span></li>
+      <li><b>手機繩</b><span>1 條</span></li>
+      <li class="wide"><b>工具</b><span>剪刀、膠、吸管（做小花）</span></li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<!-- 步驟 1 -->
+<section class="step" id="step-1">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step1-hook-poster.jpg"><source src="steps/step1-hook.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">1</div><h3>🪝 做掛鉤</h3></div>
+      <ol class="step-list">
+        <li>毛根對手指比長度，剪下來。</li>
+        <li>繞著手機繩的圓環，凹出一個弧度，取下來。</li>
+        <li>放在球頂比位置，兩端沾膠，插進球的頂端。</li>
+        <li>壓住固定，掛鉤完成！</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 步驟 2 -->
+<section class="step" id="step-2">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step2-body-poster.jpg"><source src="steps/step2-body.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">2</div><h3>🫐 做球身</h3></div>
+      <ol class="step-list">
+        <li>剩下的毛根接著用，尾端先圈一小圈。</li>
+        <li>圈圈先上膠，貼在頂端，先壓住固定。</li>
+        <li>沿著線擠膠，毛根沿著膠貼上去，壓住數到 10。</li>
+        <li>擠膠、貼上、壓住，一段一段往下盤。</li>
+      </ol>
+      <div class="step-tip">💡 小秘訣：每段壓住數到 10，黏牢再往下。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 步驟 3 -->
+<section class="step" id="step-3">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step3-seam-poster.jpg"><source src="steps/step3-seam.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">3</div><h3>🧵 接縫放在左右兩邊</h3></div>
+      <ol class="step-list">
+        <li>尾端快用完時，先決定正面，剪在保麗龍線上。</li>
+        <li>接頭處塗一點膠，新的一根從這裡接，接縫就在這裡，一樣擠膠繼續黏。</li>
+        <li>下個接頭也對齊，剪在同一條線上，塗一點膠、壓好。</li>
+        <li>壓緊數到 10，黏好才繼續往下。</li>
+        <li>接縫在左或在右，左右兩邊都可以。剪掉、壓好。</li>
+      </ol>
+      <div class="step-tip">💡 小秘訣：接縫都對齊同一條線；接縫處的膠不要上太多。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 步驟 4 -->
+<section class="step" id="step-4">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step4-fill-poster.jpg"><source src="steps/step4-fill.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">4</div><h3>🔵 填滿、補底部的洞</h3></div>
+      <ol class="step-list">
+        <li>同樣方法盤到底部，最後慢慢收圓。</li>
+        <li>最後剩一個圈圈：拿多的短毛根，捲一個圓，比一下形狀。</li>
+        <li>洞裡塗滿膠，貼上去、壓緊，球身完成！</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 步驟 5 -->
+<section class="step" id="step-5">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step5-feet-poster.jpg"><source src="steps/step5-feet.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">5</div><h3>👣 做腳丫、裝腳丫</h3></div>
+      <ol class="step-list">
+        <li>從一半的地方抓緊，開始繞，繞出小腳丫；超過了就往回繞。</li>
+        <li>繞到剩一點點，尾端往下壓。</li>
+        <li>再加 1 根咖啡色一起纏繞，纏得厚厚的。</li>
+        <li>多的地方塗膠固定，一隻腳完成；稍微塑形、推一下。</li>
+        <li>先看好正面在哪，腳丫插進去，插好後補一點膠；另一隻也插上。</li>
+      </ol>
+      <div class="step-tip">💡 小秘訣：前面的腳纏大一點點。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 步驟 6 -->
+<section class="step" id="step-6">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step6-flower-poster.jpg"><source src="steps/step6-flower.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">6</div><h3>🌸 做小花</h3></div>
+      <ol class="step-list">
+        <li>吸管＋深色毛根：下方留一點點，繞 6 圈，6 圈後壓緊。</li>
+        <li>尾端捏在一起，轉 2 圈固定，抽出來。</li>
+        <li>長的那頭穿過去，拉緊、一起轉，變成一個圈。</li>
+        <li>凹 90 度，平均打開變成花；每一瓣都壓扁，轉正面、微調一下。</li>
+        <li>多的剪掉，壓到後面，蒂頭小花完成！</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 步驟 7 -->
+<section class="step" id="step-7">
+  <div class="step-inner">
+    <div class="step-media"><video controls playsinline preload="none" poster="steps/step7-face-poster.jpg"><source src="steps/step7-face.mp4" type="video/mp4"></video></div>
+    <div class="step-body">
+      <div class="step-head"><div class="step-badge">7</div><h3>👀 黏眼睛、最後組裝</h3></div>
+      <ol class="step-list">
+        <li>眼睛貼在中間偏下方：點一點膠、貼上去，另一邊也是。</li>
+        <li>拿嘴巴用的那一根，捏成喜歡的形狀，沾膠貼上去。</li>
+        <li>手機繩勾上頭頂，小花勾進去，完成！</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="msg">每一隻都是你親手做出來的，跟別人的都不一樣。<br><strong>完成後歡迎 @fenny.studio 跟我們分享你的作品唷！</strong> 🫐</div>
+  <div class="intro">想預約課程、訂製作品，或想多認識芬妮手作，歡迎追蹤・聯絡我們 🤍</div>
+  <div class="contact-row">
+    <a class="contact-card" href="https://www.instagram.com/fenny.studio/" target="_blank" rel="noopener" data-track-id="b01" data-track-position="footer" data-track-label="📷 Instagram @fenny.studio"><span class="ce">📷</span><span class="cn">Instagram</span><span class="cs">@fenny.studio</span></a>
+    <a class="contact-card" href="https://lin.ee/117MDRD" target="_blank" rel="noopener" data-track-id="b02" data-track-position="footer" data-track-label="💬 LINE 加好友"><span class="ce">💬</span><span class="cn">LINE</span><span class="cs">加好友</span></a>
+    <a class="contact-card" href="https://flowers.fenny-studio.com/" target="_blank" rel="noopener" data-track-id="b03" data-track-position="footer" data-track-label="🛒 線上商店"><span class="ce">🛒</span><span class="cn">線上商店</span><span class="cs">flowers.fenny-studio.com</span></a>
+  </div>
+  <div class="foot-mark">芬妮手作 Fenny Studio</div>
+</footer>
+
+<script>
+  // 一次只播一支：有人按播放，就把其他影片停下來
+  const vids = Array.from(document.querySelectorAll('video'));
+  vids.forEach(v => v.addEventListener('play', () => {
+    vids.forEach(o => { if (o !== v) o.pause(); });
+  }));
+  // 步驟快速跳轉
+  document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById('step-' + b.dataset.jump);
+    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 8, behavior: 'smooth' });
+  }));
+</script>
+
+</body>
+</html>
