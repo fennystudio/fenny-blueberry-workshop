@@ -91,7 +91,8 @@ test('7 steps, each with its own clip and poster on disk', () => {
   for (const f of [...srcs, ...posters]) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
-test('glue type is never asserted (footage and packing sheet disagree)', () => {
+test('glue is 手工膠 (Sally 2026-12-07), never hot-melt', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /手工膠/);
   assert.doesNotMatch(html, /熱熔|B-?7000|保麗龍膠/);
 });
