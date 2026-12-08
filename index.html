@@ -145,16 +145,70 @@
     border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 20px; padding: 6px 13px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
   }
+
+  /* ========== QRcode（Sally 12/08 要放回；照聖誕樹簡報版） ==========
+     手機不顯示「打開這份教學」的 QR（手機掃自己沒用），電腦／投影才出現：
+     - 封面白卡：標題下面
+     - 左上角小卡：滑過封面後固定在左上（寬 ≥1100 才出現，避免蓋到步驟影片）
+     兩個點一下都放大到全螢幕，點任意處或 Esc 關閉。網址改了要重產 images/qr-page.* */
+  .cover-qr {
+    display: none; margin: 0 auto 18px; align-items: center; gap: 12px;
+    background: #fff; color: var(--blue-deep); border: none; border-radius: 14px; padding: 8px 16px 8px 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22); cursor: zoom-in; font: inherit; text-align: left;
+  }
+  .cover-qr img { width: 96px; height: 96px; image-rendering: pixelated; }
+  .cover-qr span { font-size: 15px; line-height: 1.45; font-weight: 600; letter-spacing: 1px; }
+  .cover-qr strong { display: block; font-size: 17px; }
+  @media (min-width: 760px) { .cover-qr { display: inline-flex; } }
+  .qr-badge {
+    position: fixed; top: 14px; left: 14px; z-index: 50; display: none;
+    flex-direction: column; align-items: center; gap: 3px;
+    background: #fff; border: none; border-radius: 14px; padding: 8px 8px 6px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22); cursor: zoom-in; font: inherit;
+  }
+  .qr-badge img { width: 92px; height: 92px; image-rendering: pixelated; }
+  .qr-badge span { font-size: 11px; color: var(--blue-deep); font-weight: 700; letter-spacing: 1px; }
+  @media (min-width: 1100px) { body:not(.on-cover) .qr-badge { display: flex; } }
+  .qr-overlay {
+    position: fixed; inset: 0; z-index: 200; background: rgba(15,35,70,0.85);
+    display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+  }
+  .qr-overlay[hidden] { display: none; }
+  .qr-overlay-card { background: #fff; border-radius: 24px; padding: 3vh 3vh 2.4vh; display: flex; flex-direction: column; align-items: center; gap: 1.4vh; }
+  .qr-overlay-card img { width: min(68vh, 86vw); height: auto; aspect-ratio: 1/1; }
+  .qr-overlay-text { font-size: clamp(18px, 3.6vh, 34px); font-weight: 800; color: var(--blue-deep); letter-spacing: 2px; }
+  .qr-overlay-hint { font-size: 13px; color: var(--ink-soft); }
+
+  /* 頁尾三張卡片附 QRcode；手機上三張排一排 */
+  .contact-card .qr-img { width: 110px; height: 110px; object-fit: contain; border-radius: 8px; background: #fff; margin-bottom: 6px; }
+  @media (max-width: 520px) {
+    .contact-row { gap: 8px; flex-wrap: nowrap; }
+    .contact-card { width: auto; flex: 1 1 0; min-width: 0; padding: 8px; border-radius: 12px; }
+    .contact-card .qr-img { width: 100%; height: auto; aspect-ratio: 1/1; }
+    .contact-card .cn { font-size: 13px; }
+    .contact-card .cs { font-size: 10px; word-break: break-all; text-align: center; }
+  }
 </style>
 <script defer src="analytics.js?v=20261207"></script>
 </head>
-<body>
+<body class="on-cover">
+
+<!-- 左上角 QRcode（寬螢幕、滑過封面後才出現）＋全螢幕放大 -->
+<button type="button" class="qr-badge" data-qr-open aria-label="放大 QRcode"><img src="images/qr-page.png" alt="掃描開啟這份教學"><span>手機掃我跟著做</span></button>
+<div class="qr-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-label="教學 QRcode" hidden>
+  <div class="qr-overlay-card">
+    <img src="images/qr-page.svg" alt="掃描開啟這份教學">
+    <div class="qr-overlay-text">手機掃 QRcode，跟著每一步做 🫐</div>
+    <div class="qr-overlay-hint">點任意處關閉</div>
+  </div>
+</div>
 
 <!-- 主視覺 -->
 <section class="hero">
   <span class="tag">FENNY STUDIO 🫐 手作教學</span>
   <h1>毛根藍莓寶寶<br>DIY 教學</h1>
   <p>七個步驟跟著影片做，做一隻屬於你的藍莓寶寶 🤍</p>
+  <button type="button" class="cover-qr" data-qr-open aria-label="放大 QRcode"><img src="images/qr-page.png" alt="掃描開啟這份教學"><span><strong>手機掃 QRcode</strong>跟著每一步做</span></button>
   <div class="hero-label">▶ 先看七步速覽，再往下一步一步做</div>
   <div class="hero-row">
     <div class="hero-pair">
@@ -314,11 +368,11 @@
 
 <footer>
   <div class="msg">每一隻都是你親手做出來的，跟別人的都不一樣。<br><strong>完成後歡迎 @fenny.studio 跟我們分享你的作品唷！</strong> 🫐</div>
-  <div class="intro">想預約課程、訂製作品，或想多認識芬妮手作，歡迎追蹤・聯絡我們 🤍</div>
+  <div class="intro">想預約課程、訂製作品，或想多認識芬妮手作，歡迎掃 QRcode 追蹤・聯絡我們 🤍</div>
   <div class="contact-row">
-    <a class="contact-card" href="https://www.instagram.com/fenny.studio/" target="_blank" rel="noopener" data-track-id="b01" data-track-position="footer" data-track-label="📷 Instagram @fenny.studio"><span class="ce">📷</span><span class="cn">Instagram</span><span class="cs">@fenny.studio</span></a>
-    <a class="contact-card" href="https://lin.ee/117MDRD" target="_blank" rel="noopener" data-track-id="b02" data-track-position="footer" data-track-label="💬 LINE 加好友"><span class="ce">💬</span><span class="cn">LINE</span><span class="cs">加好友</span></a>
-    <a class="contact-card" href="https://flowers.fenny-studio.com/" target="_blank" rel="noopener" data-track-id="b03" data-track-position="footer" data-track-label="🛒 線上商店"><span class="ce">🛒</span><span class="cn">線上商店</span><span class="cs">flowers.fenny-studio.com</span></a>
+    <a class="contact-card" href="https://www.instagram.com/fenny.studio/" target="_blank" rel="noopener" data-track-id="b01" data-track-position="footer" data-track-label="📷 Instagram @fenny.studio"><img class="qr-img" src="images/qr-ig.jpeg" alt="Instagram QRcode"><span class="cn">📷 Instagram</span><span class="cs">@fenny.studio</span></a>
+    <a class="contact-card" href="https://lin.ee/117MDRD" target="_blank" rel="noopener" data-track-id="b02" data-track-position="footer" data-track-label="💬 LINE 加好友"><img class="qr-img" src="images/qr-line.jpeg" alt="LINE QRcode"><span class="cn">💬 LINE</span><span class="cs">加好友</span></a>
+    <a class="contact-card" href="https://flowers.fenny-studio.com/" target="_blank" rel="noopener" data-track-id="b03" data-track-position="footer" data-track-label="🛒 線上商店"><img class="qr-img" src="images/qr-store.png" alt="線上商店 QRcode"><span class="cn">🛒 線上商店</span><span class="cs">flowers.fenny-studio.com</span></a>
   </div>
   <div class="foot-mark">芬妮手作 Fenny Studio</div>
 </footer>
@@ -329,6 +383,14 @@
   vids.forEach(v => v.addEventListener('play', () => {
     vids.forEach(o => { if (o !== v) o.pause(); });
   }));
+  // QRcode：點封面卡或左上角小卡 → 全螢幕放大；點任意處或 Esc 關閉
+  const qrOverlay = document.getElementById('qrOverlay');
+  document.querySelectorAll('[data-qr-open]').forEach(b => b.addEventListener('click', () => { qrOverlay.hidden = false; }));
+  qrOverlay.addEventListener('click', () => { qrOverlay.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') qrOverlay.hidden = true; });
+  // 封面還在畫面上時，不顯示左上角小卡（封面已經有一張）
+  new IntersectionObserver(es => document.body.classList.toggle('on-cover', es[0].isIntersecting))
+    .observe(document.querySelector('.hero'));
   // 步驟快速跳轉
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     const t = document.getElementById('step-' + b.dataset.jump);

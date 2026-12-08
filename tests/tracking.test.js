@@ -93,6 +93,17 @@ test('quick preview first, then 7 steps, each with its own clip and poster on di
   for (const f of [...srcs, ...posters]) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
+test('QR codes are back (Sally 2026-12-08): page QR on cover + corner, 3 footer QRs', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /class="cover-qr"[^>]*>\s*<img src="images\/qr-page\.png"/);
+  assert.match(html, /class="qr-badge"[^>]*>\s*<img src="images\/qr-page\.png"/);
+  assert.match(html, /<div class="qr-overlay"[^>]*hidden>/);
+  for (const f of ['qr-page.png', 'qr-page.svg', 'qr-ig.jpeg', 'qr-line.jpeg', 'qr-store.png']) {
+    assert.ok(html.includes('images/' + f), f);
+    assert.ok(fs.existsSync(path.join(root, 'images', f)), f);
+  }
+});
+
 test('glue is 手工膠 (Sally 2026-12-07), never hot-melt', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(html, /手工膠/);
