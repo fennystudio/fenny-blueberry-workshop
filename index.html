@@ -152,14 +152,19 @@
      - 左上角小卡：滑過封面後固定在左上（寬 ≥1100 才出現，避免蓋到步驟影片）
      兩個點一下都放大到全螢幕，點任意處或 Esc 關閉。網址改了要重產 images/qr-page.* */
   .cover-qr {
-    display: none; margin: 0 auto 18px; align-items: center; gap: 12px;
-    background: #fff; color: var(--blue-deep); border: none; border-radius: 14px; padding: 8px 16px 8px 8px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.22); cursor: zoom-in; font: inherit; text-align: left;
+    display: none; flex-direction: column; align-items: center; gap: 8px; align-self: center; width: 100%;
+    background: #fff; color: var(--blue-deep); border: none; border-radius: 16px; padding: 10px 10px 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22); cursor: zoom-in; font: inherit; text-align: center;
   }
-  .cover-qr img { width: 96px; height: 96px; image-rendering: pixelated; }
-  .cover-qr span { font-size: 15px; line-height: 1.45; font-weight: 600; letter-spacing: 1px; }
-  .cover-qr strong { display: block; font-size: 17px; }
-  @media (min-width: 760px) { .cover-qr { display: inline-flex; } }
+  .cover-qr img { width: 100%; height: auto; aspect-ratio: 1/1; }
+  .cover-qr span { font-size: 14px; line-height: 1.45; font-weight: 600; letter-spacing: 1px; }
+  .cover-qr strong { display: block; font-size: 16px; }
+  /* 電腦／投影：商品圖｜影片｜QRcode 三欄（Sally 12/08：QRcode 放影片右邊）
+     左欄高 2L+64 = 影片高 (C − 2L − 24)×16/9 → L = 0.32C − 19.2px，QR 欄同寬 */
+  @media (min-width: 760px) {
+    .cover-qr { display: flex; }
+    .hero-row { grid-template-columns: calc(32% - 19.2px) minmax(0, 1fr) calc(32% - 19.2px); max-width: 720px; }
+  }
   .qr-badge {
     position: fixed; top: 14px; left: 14px; z-index: 50; display: none;
     flex-direction: column; align-items: center; gap: 3px;
@@ -208,7 +213,6 @@
   <span class="tag">FENNY STUDIO 🫐 手作教學</span>
   <h1>毛根藍莓寶寶<br>DIY 教學</h1>
   <p>七個步驟跟著影片做，做一隻屬於你的藍莓寶寶 🤍</p>
-  <button type="button" class="cover-qr" data-qr-open aria-label="放大 QRcode"><img src="images/qr-page.png" alt="掃描開啟這份教學"><span><strong>手機掃 QRcode</strong>跟著每一步做</span></button>
   <div class="hero-label">▶ 先看七步速覽，再往下一步一步做</div>
   <div class="hero-row">
     <div class="hero-pair">
@@ -218,6 +222,7 @@
     <div class="hero-preview" id="preview">
       <div class="step-media"><video controls playsinline preload="none" poster="steps/preview-poster.jpg"><source src="steps/preview.mp4" type="video/mp4"></video></div>
     </div>
+    <button type="button" class="cover-qr" data-qr-open aria-label="放大 QRcode"><img src="images/qr-page.svg" alt="掃描開啟這份教學"><span><strong>手機掃 QRcode</strong>跟著每一步做</span></button>
   </div>
 </section>
 

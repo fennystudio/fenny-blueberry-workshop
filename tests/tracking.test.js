@@ -95,7 +95,10 @@ test('quick preview first, then 7 steps, each with its own clip and poster on di
 
 test('QR codes are back (Sally 2026-12-08): page QR on cover + corner, 3 footer QRs', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(html, /class="cover-qr"[^>]*>\s*<img src="images\/qr-page\.png"/);
+  assert.match(html, /class="cover-qr"[^>]*>\s*<img src="images\/qr-page\.svg"/);
+  // Sally 12/08：QRcode 放在速覽片右邊（同一排、影片之後）
+  const row = html.slice(html.indexOf('<div class="hero-row">'), html.indexOf('</section>'));
+  assert.ok(row.indexOf('steps/preview.mp4') > 0 && row.indexOf('class="cover-qr"') > row.indexOf('steps/preview.mp4'));
   assert.match(html, /class="qr-badge"[^>]*>\s*<img src="images\/qr-page\.png"/);
   assert.match(html, /<div class="qr-overlay"[^>]*hidden>/);
   for (const f of ['qr-page.png', 'qr-page.svg', 'qr-ig.jpeg', 'qr-line.jpeg', 'qr-store.png']) {
